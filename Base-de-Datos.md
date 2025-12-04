@@ -21,7 +21,7 @@ Catálogo de productos disponibles para la venta.
 | Columna | Tipo | Restricciones | Descripción |
 | :--- | :--- | :--- | :--- |
 | `id` | BIGINT | PK, AI | Identificador del producto. |
-| `name` | VARCHAR(255) | UNIQUE, NOT NULL | Nombre comercial (ej. "Hamburguesa Clásica"). |
+| `name` | VARCHAR(255) | UNIQUE, NOT NULL | Nombre comercial. |
 | `price` | DECIMAL(10,2) | NOT NULL | Precio de venta al público. |
 | `stock` | INT | | Cantidad actual disponible. |
 | `type` | VARCHAR(50) | | Categoría: `BURGER_BASE`, `DRINK`, `SIDE`. |
