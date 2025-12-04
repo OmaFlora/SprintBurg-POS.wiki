@@ -14,25 +14,46 @@ Todas las peticiones a la API deben estar autenticadas.
 
 ---
 
-## 🛒 API de Pedidos (Orders)
+# 🛒 API de Pedidos (Orders)
+
+Esta sección detalla los *endpoints* utilizados para el ciclo de vida de una venta en el Punto de Venta. Estas APIs son consumidas por el frontend (`order.jsp` y `payment.jsp`) mediante AJAX (`fetch`).
+
 **Base URL:** `/api/orders`
 
-### 1. Calcular Total (Cotización)
-Calcula los montos (subtotal, impuestos, total) de una lista de productos antes de procesar el pago.
+---
+
+## 🔐 Requisitos de Cabecera (Headers)
+
+Para todas las peticiones `POST` a esta API, es obligatorio incluir:
+
+| Header | Valor | Descripción |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | El cuerpo de la petición es JSON. |
+| `X-CSRF-TOKEN` | *[Token Dinámico]* | Token de seguridad CSRF (se obtiene del input oculto en el JSP). |
+
+---
+
+## 1. Calcular Totales (Cotización)
+Calcula el desglose financiero del carrito actual (Subtotal, Impuestos, Total) sin realizar ningún cambio en la base de datos ni en el stock.
 
 * **URL:** `/api/orders/calculate`
 * **Método:** `POST`
-* **Body (JSON):**
-  ```json
-  {
-    "items": [
-      {
-        "productId": 1,
-        "quantity": 2,
-        "addIngredients": [101, 102],
-        "removeIngredients": []
-      }
-    ],
-    "employeeId": 1,
-    "discountCode": "SPRINT20"
-  }
+* **Permisos:** `EMPLOYEE`, `MANAGER`
+
+### 📥 Cuerpo de la Petición (Request Body)
+```json
+{
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 2,
+      "addIngredients": [101],   // IDs de ingredientes extra (opcional)
+      "removeIngredients": []    // IDs de ingredientes a quitar (opcional)
+    },
+    {
+      "productId": 3,
+      "quantity": 1
+    }
+  ],
+  "employeeId": 1
+}
