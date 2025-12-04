@@ -21,5 +21,5 @@ Antes de empezar, asegúrate de tener instalado:
 Descarga el código fuente a tu máquina.
 
 ```bash
-git clone [https://github.com/OmaFlora/SprintBurg-POS.git]
+git clone https://github.com/OmaFlora/SprintBurg-POS.git
 cd SprintBurg
