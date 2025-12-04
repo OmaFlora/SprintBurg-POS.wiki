@@ -1,16 +1,43 @@
-# 🧪 Guía de Pruebas y QA - SprintBurg POS
+# 🧪 Guía de Estrategia de Pruebas y QA
 
-Este documento define la estrategia de pruebas para asegurar la calidad y estabilidad del sistema **SprintBurg**. Se divide en dos niveles principales: Pruebas Automáticas (Código) y Pruebas Manuales (Funcionales).
+Este documento describe la metodología completa de aseguramiento de calidad (QA) para **SprintBurg POS**, abarcando desde pruebas unitarias hasta la integración continua en la nube.
 
 ---
 
-## 🏗️ Nivel 1: Pruebas Automáticas (JUnit & Mockito)
+## 🏗️ 1. Pirámide de Pruebas Automatizadas
 
-El proyecto utiliza **JUnit 5** y **Mockito** para validar la lógica de negocio sin depender de la base de datos o el servidor en ejecución.
+Seguimos el modelo de la pirámide de pruebas para garantizar estabilidad y velocidad.
 
-### ⚙️ Configuración y Ejecución
+### A. Pruebas Unitarias (Unit Tests) - *Capa Base*
+Se enfocan en probar la lógica de negocio de los Servicios (`Service`) de forma aislada, "burlando" (mocking) las dependencias de base de datos.
 
-Para ejecutar la suite completa de pruebas automatizadas, utiliza Maven desde la terminal en la raíz del proyecto:
+* **Tecnologías:** JUnit 5, Mockito.
+* **Ubicación:** `src/test/java/com/sprintburg/pos/service/`
+* **Comando:** `mvn test`
 
-```bash
-mvn test
+**Ejemplo de Escenario:**
+> *Dado* un pedido con 2 hamburguesas y un cupón de descuento, *Cuando* se llama a `calculateTotal()`, *Entonces* el total debe ser la suma menos el 20% más impuestos.
+
+### B. Pruebas de Integración (Integration Tests) - *Capa Media*
+Verifican que los Controladores REST (`Controller`) reciban las peticiones HTTP correctamente, validen los datos y se comuniquen bien con la capa de Servicio.
+
+* **Tecnologías:** Spring Boot Test, MockMvc.
+* **Ubicación:** `src/test/java/com/sprintburg/pos/controller/`
+
+**Ejemplo de Código (`SaleControllerTest.java`):**
+```java
+@SpringBootTest
+@AutoConfigureMockMvc
+class SaleControllerTest {
+    @Autowired private MockMvc mockMvc;
+
+    @Test
+    @WithMockUser(roles = "MANAGER")
+    void testGetHistory_Returns200() throws Exception {
+        mockMvc.perform(get("/api/sales/history")
+                .param("start", "2025-01-01")
+                .param("end", "2025-01-31"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+    }
+}
