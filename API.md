@@ -47,8 +47,8 @@ Calcula el desglose financiero del carrito actual (Subtotal, Impuestos, Total) s
     {
       "productId": 1,
       "quantity": 2,
-      "addIngredients": [101],   // IDs de ingredientes extra (opcional)
-      "removeIngredients": []    // IDs de ingredientes a quitar (opcional)
+      "addIngredients": [101],
+      "removeIngredients": [] 
     },
     {
       "productId": 3,
@@ -57,3 +57,48 @@ Calcula el desglose financiero del carrito actual (Subtotal, Impuestos, Total) s
   ],
   "employeeId": 1
 }
+
+```
+
+### 2. Procesar Pago (Finalizar Venta)
+
+Ejecuta la transacción final. Este endpoint es **transaccional** (`@Transactional`), lo que significa que realiza tres operaciones atómicas:
+1.  Verifica que haya suficiente stock para todos los productos.
+2.  Descuenta los productos del inventario.
+3.  Guarda el registro maestro de la venta (`Sale`) y sus detalles (`SaleItem`) en la base de datos.
+
+* **URL:** `/api/orders/pay`
+* **Método:** `POST`
+* **Permisos:** `EMPLOYEE`, `MANAGER`
+
+#### 📥 Requisitos de Cabecera (Headers)
+| Header | Valor |
+| :--- | :--- |
+| `Content-Type` | `application/json` |
+| `X-CSRF-TOKEN` | *[Token obtenido del input oculto]* |
+
+#### 📥 Cuerpo de la Petición (Request Body)
+El JSON debe incluir la lista de productos y los detalles financieros del pago.
+
+```json
+{
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 2,
+      "addIngredients": [101],
+      "removeIngredients": []
+    },
+    {
+      "productId": 5,
+      "quantity": 1
+    }
+  ],
+  "employeeId": 1,
+  
+  "ticketNumber": "EF-10923",
+  "cashAmount": 150.50,
+  "cardAmount": 0.00
+}
+
+```
