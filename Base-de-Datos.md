@@ -2,9 +2,6 @@
 
 SprintBurg utiliza una base de datos relacional MySQL. A continuación se detallan las tablas principales.
 
-## Diagrama ER (Entidad-Relación)
-*(Aquí podrías insertar una imagen de tu diagrama si lo generas)*
-
 ## Tablas
 
 ### 1. `pos_user` (Usuarios)
