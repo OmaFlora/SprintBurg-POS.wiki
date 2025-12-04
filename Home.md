@@ -6,4 +6,4 @@ Aquí encontrarás la documentación técnica detallada del proyecto.
 * [📖 Guía de Instalación y Despliegue](Despliegue)
 * [🎨 Diccionario de Datos (Base de Datos)](Base-de-Datos)
 * [🛠️ Referencia de API](API)
-* [🛠️ Guia de Pruebas](Pruebas)
+* [🧪 Guia de Pruebas](Guia-de-Pruebas)
