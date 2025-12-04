@@ -72,3 +72,16 @@ spring.datasource.password=TU_PASSWORD <-- Ej. 1234
 3.  Espera a que Maven indexe y descargue las librerías.
 4.  Busca la clase principal: `src/main/java/com/sprintburg/pos/SprintBurgPosApplication.java`.
 5.  Haz clic derecho y selecciona **"Run 'SprintBurgPosApplication'**.
+
+## ✅ 4. Verificación y Primeros Pasos
+
+Una vez que veas el mensaje `Started SprintBurgPosApplication in X.XXX seconds` en la consola de tu terminal o IDE:
+
+1.  Abre tu navegador web favorito.
+2.  Accede a la siguiente URL: [http://localhost:8080/login](http://localhost:8080/login)
+3.  Ingresa con las **Credenciales de Administrador (Iniciales)**:
+
+    * **Usuario:** `admin`
+    * **Contraseña:** `admin123`
+
+> **Nota:** Estas credenciales se generan automáticamente por la clase `DataInitializer.java` si la base de datos está vacía al momento de iniciar la aplicación.
